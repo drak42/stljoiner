@@ -6,6 +6,10 @@ All notable changes to stljoiner are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-10
+
+A join service for other programs, and a Docker image for it.
+
 ### Added
 
 - `stljoiner serve`: a join service for other programs. They send the parts, follow the job,
@@ -95,7 +99,8 @@ First release.
   result is watertight.
 - User guide, test suite and CI.
 
-[Unreleased]: https://github.com/drak42/stljoiner/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/drak42/stljoiner/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/drak42/stljoiner/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/drak42/stljoiner/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/drak42/stljoiner/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/drak42/stljoiner/releases/tag/v0.1.0
