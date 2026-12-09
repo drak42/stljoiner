@@ -201,6 +201,18 @@ Useful options:
 | `--tolerance 0.05` | How closely faces must match (5% by default). Raise it a little if matching faces have small differences. |
 | `-q` | Quiet mode. |
 
+## Joining from another program (the join service)
+
+`stljoiner serve` lets another program, such as a model library on your NAS, join parts for you:
+you pick the pieces there, and the joined file appears next to them. It is usually run in Docker
+next to that program; the [README](https://github.com/drak42/stljoiner#join-service-for-other-programs)
+shows how. It works like the command line (and Auto-join): it goes by shape alone, and marks
+joints it isn't sure about with ⚠.
+
+If a join fails with "No mating faces were found", the pieces probably weren't cut from the same
+object, or the cut isn't made of flat faces. If it succeeds but names parts that were "left where
+they are", those pieces had no matching face; join them by hand in the web interface.
+
 ---
 
 ## Tips for best results

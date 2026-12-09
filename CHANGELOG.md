@@ -6,6 +6,14 @@ All notable changes to stljoiner are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `stljoiner serve`: a join service for other programs. They send the parts, follow the job,
+  and download the joined file (STL, or 3MF with the parts kept separate). Jobs run one at a
+  time in memory; a token is required when it listens on the network. A failed join says why,
+  and a partly joined result names the parts that were left unjoined.
+- A Dockerfile that runs the join service as a non-root user, with a health check.
+
 ### Fixed
 
 - `stljoiner --help` no longer says the command only joins STL files.

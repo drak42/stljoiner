@@ -27,6 +27,12 @@ Useful context when judging a problem:
 - It has **no login**. Starting it with `stljoiner web --host` set to another
   address (for example `0.0.0.0`) lets anyone who can reach that address use
   it, and turns off the host-name check. It prints a warning when you do.
+- The join service (`stljoiner serve`) also keeps parts and results in memory
+  only, and forgets finished jobs after 30 minutes. It refuses to listen on
+  another address than `127.0.0.1` without a token, and checks the token on
+  every request except `/v1/health`. It is meant for a private network, such
+  as a Docker network shared with the one program that calls it. A way to use
+  it without the token is a security problem worth reporting.
 - The page loads nothing from the internet: the 3D viewer (three.js) ships
   inside the package.
 - A way for another website, or another user on the computer, to make the

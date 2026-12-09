@@ -74,6 +74,58 @@ stljoiner a.stl b.stl --no-union -o placed.3mf         # placed, kept as separat
 | `--max-faces`, `--min-area` | Which flat faces count as cut candidates. |
 | `--version`, `-q` | Show the version, or run quietly. |
 
+## Join service (for other programs)
+
+`stljoiner serve` joins parts for another program, such as a self-hosted model library: it sends
+the parts, gets a job number back, asks how the job is going and downloads the joined file. It has
+no web page, keeps nothing on disk, and runs one job at a time.
+
+```bash
+stljoiner serve --host 0.0.0.0 --port 4300 --token "$(openssl rand -hex 24)"
+```
+
+A token is required whenever it listens on anything but this computer (`--token` or
+`STLJOINER_TOKEN`); callers send it as `Authorization: Bearer <token>`. Keep the service on a
+private network: it is meant to be called by one program, not opened to the internet.
+
+| Request | What it does |
+|---|---|
+| `GET /v1/health` | Name, version and queue length (no token needed). |
+| `POST /v1/jobs` | Multipart form: one or more `parts` files, plus optional `format` (`stl`, `3mf`, …), `union` (`true`/`false`) and `tolerance`. Answers `202` with the job. |
+| `GET /v1/jobs/<id>` | The job: `status` is `queued`, `running`, `done` or `failed`; `error` says why it failed; `report` lists the joints, the parts left unjoined, the size and whether the result is watertight. |
+| `GET /v1/jobs/<id>/result` | The joined file, once the job is `done`. |
+| `DELETE /v1/jobs/<id>` | Forget a finished job now (finished jobs are forgotten after 30 minutes anyway). |
+
+When no faces match at all, the job fails with a message saying so; when some parts fit and
+others don't, it succeeds and names the unjoined parts in `report.unjoined`. At most 4 jobs wait in
+the queue (more get `429`), and uploads are limited to 512 MB together (`--max-upload-mb`).
+
+### In Docker
+
+The repository has a Dockerfile for the join service:
+
+```bash
+docker build -t stljoiner .
+docker run -d --name stljoiner -e STLJOINER_TOKEN=change-me --memory 1500m stljoiner
+```
+
+Put it on the same Docker network as the program that calls it, and don't publish its port:
+
+```yaml
+services:
+  stljoiner:
+    image: stljoiner
+    restart: unless-stopped
+    environment:
+      - STLJOINER_TOKEN=change-me
+    mem_limit: 1500m
+    expose:
+      - "4300"
+```
+
+The other program then reaches it at `http://stljoiner:4300`. Joining large parts uses a lot of
+memory for a short time; the memory limit keeps one big job from starving the rest of the machine.
+
 ## How it works
 
 1. Finds the flat faces on each part. Flat islands on the same plane count as one face, as happens when a cut passes through a hole.
