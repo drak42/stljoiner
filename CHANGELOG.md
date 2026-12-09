@@ -6,6 +6,10 @@ All notable changes to stljoiner are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `stljoiner --help` no longer says the command only joins STL files.
+
 ## [0.2.1] - 2026-11-25
 
 ### Fixed

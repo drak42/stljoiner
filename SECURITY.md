@@ -18,7 +18,7 @@ Only the latest release receives fixes. Upgrade with `pipx upgrade stljoiner`.
 
 Useful context when judging a problem:
 
-- The command line reads the STL files you name and writes only the output
+- The command line reads the mesh files you name and writes only the output
   file (and `--export-parts` folder) you choose.
 - The web interface (`stljoiner web`) keeps uploaded parts in memory only.
   Nothing is written to disk, and exports are sent straight to your browser.

@@ -153,7 +153,7 @@ It can be fooled when a piece has a plain face exactly the same shape as a cut f
 
 ## Troubleshooting
 
-**"Those parts are already joined together"**
+**"That part is already joined to part A"**
 Both faces you picked belong to the same group. Pick face B on a part that isn't joined to A yet, or **detach** one first.
 
 **The part landed in a strange spot.**

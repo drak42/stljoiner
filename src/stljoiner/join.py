@@ -1,7 +1,7 @@
-"""stljoiner - reassemble split STL parts by matching their mating faces.
+"""stljoiner - reassemble split 3D-print parts by matching their mating faces.
 
-Given several STL files that were cut from one part (e.g. split to fit a
-print bed), stljoin finds the planar faces that mate with each other,
+Given several mesh files that were cut from one part (e.g. split to fit a
+print bed), stljoiner finds the planar faces that mate with each other,
 computes the rigid transform that puts each part back in place, and writes
 a single combined mesh (boolean union by default).
 
